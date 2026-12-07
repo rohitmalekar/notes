@@ -439,6 +439,23 @@ details.note-properties {
   }
 }
 
+// Atomic notes carry no description, so their one row is the Reference source.
+body[data-slug^="notes/"]:not([data-slug$="index"]) details.note-properties {
+  & tr:first-child .note-properties-value,
+  & tr:first-child .note-properties-text {
+    font-family: $uiFont;
+    font-size: 0.85rem;
+    font-style: normal;
+    line-height: 1.5;
+  }
+
+  & tr:first-child .note-properties-value::before {
+    content: "Source: ";
+    font-weight: 600;
+    color: var(--darkgray);
+  }
+}
+
 .content-meta {
   font-family: $uiFont;
   font-size: 0.8rem;

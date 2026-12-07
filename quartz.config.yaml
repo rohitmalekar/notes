@@ -246,8 +246,6 @@ plugins:
       includeAll: false
       includedProperties:
         - description
-        - tags
-        - aliases
         - Reference
       excludedProperties: []
       hidePropertiesView: false
