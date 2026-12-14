@@ -25,31 +25,31 @@ Once you start plotting activities on a graph where these two questions form the
 
 These activities are about the pursuit to find a problem worth solving, discovering the competition, defining what success would look like, and identifying ways to market the product once it is successfully built.
 
-![](https://mindsonleadership.files.wordpress.com/2020/09/a72aa-1qojz0wobr6jyddbbtzmwiq.png)
+![[a72aa-1qojz0wobr6jyddbbtzmwiq.png]]
 
 ### 2. The Solution Space
 
 The guardrails to execute to plan are established in the solution space by a creating predictable process to build the product, even if the end-goal may keep evolving over multiple iterations.
 
-![](https://mindsonleadership.files.wordpress.com/2020/09/78347-1csari5l1hbivcskz6gcn2a.png)
+![[78347-1csari5l1hbivcskz6gcn2a.png]]
 
 ### 3. The Flywheel Space
 
 Like a flywheel that may need a few initial turns before gaining momentum, any product team coming together for the first time needs to establish the rigor of execution in this space before scaling to deliver meaningful outcomes.
 
-![](https://mindsonleadership.files.wordpress.com/2020/09/8da77-1pp7xymzg6wk0n-ao2xwe4g.png)
+![[8da77-1pp7xymzg6wk0n-ao2xwe4g.png]]
 
 ### 4. The Assurance Space
 
 The Assurance Space integrates the problem defined in the product strategy with the process to build the solution. The intent is to assess progress for building a quality product experience over a pre-meditated roadmap.
 
-![](https://mindsonleadership.files.wordpress.com/2020/09/1dee2-1dnpaomol16hnnhjjysy93q.png)
+![[1dee2-1dnpaomol16hnnhjjysy93q.png]]
 
 ## Putting It All Together
 
 The following view represents some familiar sets of tasks that help answer the questions discussed so far.
 
-![](https://mindsonleadership.files.wordpress.com/2020/09/8568e-1htn3uht5zjg7msbbgyydqg.png)
+![[8568e-1htn3uht5zjg7msbbgyydqg.png]]
 
 Depending on the context some of these activities will be more critical than others. Also, the intent here is to show the impact a product manager needs to have, directly or indirectly. In a sufficiently complex environment, the product manager should ensure the right mix of support system in the form of business analysts, product analysts, scrum masters, and even project managers who can be responsible for some of the day-to-day operations.
 

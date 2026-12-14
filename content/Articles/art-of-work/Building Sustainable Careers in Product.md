@@ -11,4 +11,4 @@ date: 2021-08-12
 
 Source: Conversations with Vikrama Dhiman on "Demystifying Product Management Titles" on Leher ([https://leher.co/9NQj](https://leher.co/9NQj)), March 24th, 2021
 
-![](https://mindsonleadership.files.wordpress.com/2021/04/apm-1.png?w=739)
+![[apm-1.png]]

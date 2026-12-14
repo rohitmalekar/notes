@@ -19,7 +19,7 @@ Megathon is an annual hackathon competition to build experience-first solutions 
 
 The challenge starts with designers applying their rigor to imagine an experience and interface that puts the user at the center of the solution. The engineers then team up to build through the entire technical stack of the solution to exploit the possibilities of a production-ready solution. Later, the design quality analysts validate the entire experience for a fit with the users’ stated and unstated needs.
 
-![](https://mindsonleadership.files.wordpress.com/2019/08/0db65-1dpijxfcjr6ie9d33blmkbg.png)
+![[0db65-1dpijxfcjr6ie9d33blmkbg.png]]
 
 ### Why do we do it?
 
@@ -39,7 +39,7 @@ Most hardships show up on life’s calendar unscheduled. And when that happens, 
 
 ---
 
-![](https://mindsonleadership.files.wordpress.com/2019/08/72806-15duusn4luf4e-nswxwwtkg.gif)
+![[72806-15duusn4luf4e-nswxwwtkg.gif]]
 
 _3D projection mapping at Megathon kickoff_
 
