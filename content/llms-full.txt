@@ -234,6 +234,259 @@ A reproducible research data platform that turns raw governance activity into an
 
 # Ethereum & Institutional Finance
 
+## Ethereum's post-quantum post-AI (PQAI) sprint
+
+URL: https://rohitmalekar.in/ethereum-post-quantum-sprint
+Date: 2026-12-08
+
+On 7 December 2026, Ethereum's core developers cut the Hegota upgrade down to its post-quantum changes and set April 2027 as the target for mainnet ([ACDT #106 summary](https://github.com/ethereum/pm/blob/master/.github/ACDbot/artifacts/acdt/2026-12-07_106/tldr.json)). In September Hegota was a broad upgrade, one step towards a quantum-resistant chain by December 2029 ([EF protocol priorities](https://blog.ethereum.org/2026/09/07/protocol-priorities)). Over three months, and much faster after Devcon in November, it narrowed to the smallest change that starts the move to quantum-safe signatures.
+
+April would start that move. Hegota would let ordinary accounts switch to quantum-safe keys and let validators register theirs. Validators would keep signing with today's keys until a later fork, known for now as I\* (I-star), the placeholder before it gets a name. It has no date yet ([consensus breakout transcript](https://github.com/ethereum/pm/blob/master/.github/ACDbot/artifacts/acdt/2026-12-07_106/transcript_cl.vtt), 00:23:38; [PQ-CL #6 summary](https://github.com/ethereum/pm/blob/master/.github/ACDbot/artifacts/pqcl/2026-12-01_006/tldr.json), 01:23:30).
+
+Nearly every item on the All Core Devs Testing (ACDT) [agenda](https://ethereum-magicians.org/t/all-core-devs-testing-acdt-106-december-7-2026/30560) bent toward one goal: ship that first step as fast as the client teams can safely test it. Since 23 November the Ethereum Foundation (EF) has grouped this work under the label PQAI, post-quantum and post-AI, a term it credits to Ethlabs ([PQAI #0](https://blog.ethereum.org/2026/11/23/pqai-0)). The threat now has two sources, quantum hardware and AI-assisted cryptanalysis.
+
+### Hegota narrowed over three months
+
+In September Hegota had two headline features. Frame Transactions let an account choose how it signs, which gives ordinary accounts a route to post-quantum keys, and FOCIL forces block builders to include transactions they would rather leave out ([ACDE #245 summary](https://github.com/ethereum/pm/blob/master/.github/ACDbot/artifacts/acde/2026-09-10_245/tldr.json), 00:23:06).
+
+**How Hegota narrowed**
+
+| Date | Step | What changed |
+|---|---|---|
+| 10 Sep 2026 | [Frames headliner](https://github.com/ethereum/pm/blob/master/.github/ACDbot/artifacts/acde/2026-09-10_245/tldr.json) | Accounts can choose how they sign |
+| 8 Oct 2026 | [Account migration in](https://github.com/ethereum/pm/blob/master/.github/ACDbot/artifacts/acde/2026-10-08_247/tldr.json) | EIP-8298 and EIP-8151; lattice precompile out |
+| 3 Nov 2026 | [Devcon](https://blog.ethereum.org/2026/11/25/devcon-mumbai-wrap) | Transition goal moves to late 2028 |
+| 12 Nov 2026 | [Post-quantum first](https://github.com/ethereum/pm/blob/master/.github/ACDbot/artifacts/acdc/2026-11-12_191/tldr.json) | Quick Slots withdrawn; key registration proposed |
+| 7 Dec 2026 | [Post-quantum only](https://github.com/ethereum/pm/blob/master/.github/ACDbot/artifacts/acdt/2026-12-07_106/tldr.json) | Every other EIP leaves the devnets |
+| April 2027 | [Hegota on mainnet](https://github.com/ethereum/pm/blob/master/.github/ACDbot/artifacts/acdt/2026-12-07_106/tldr.json) | Accounts can move; validators register keys |
+| No date | [I\* (I-star)](https://github.com/ethereum/pm/blob/master/.github/ACDbot/artifacts/pqcl/2026-12-01_006/tldr.json) | Validators sign with hash-based keys |
+
+*Source: [ethereum/pm call summaries](https://github.com/ethereum/pm/blob/master/.github/ACDbot/artifacts); EF blog.*
+
+The working target is to "really aim for March, so that we ship it on mainnet on April", with the first joint consensus and execution post-quantum devnet due on Friday 11 December ([transcript](https://github.com/ethereum/pm/blob/master/.github/ACDbot/artifacts/acdt/2026-12-07_106/transcript_corrected.vtt), 00:24:07). One researcher said an end-of-March fork is feasible only with "two, three tiny EIPs", and anything larger points to May or June.
+
+### The threat is forged signatures
+
+#### What exactly breaks if PQAI goes unaddressed?
+
+Ethereum runs on two kinds of elliptic-curve signature, and both would break. Every user account signs transactions with the Elliptic Curve Digital Signature Algorithm (ECDSA) on the secp256k1 curve. Every validator, a node that has staked ETH to propose and vote on blocks, signs with BLS on the BLS12-381 curve, which lets thousands of votes fold into one small aggregate.
+
+Both rest on the assumption that nobody can work out a private key from its public key. Shor's algorithm on a large enough quantum computer breaks that assumption. Hash functions like Keccak survive it, so hashing, Merkle trees and addresses are fine.
+
+#### Is my account exposed?
+
+It is once it has sent a transaction, because its public key goes onchain with that first transaction. Until then only a hash of the key is visible, and the hash protects it. From then on, anyone with a working attack can derive the private key and sign as that account. For a user that means stolen funds. For a validator it means conflicting votes signed in its name, which get its stake slashed.
+
+#### Can someone record my data now and decrypt it later?
+
+No, because Ethereum does no encryption. Nothing recorded today can be decrypted later, so the danger is limited to forged signatures ([transcript](https://github.com/ethereum/pm/blob/master/.github/ACDbot/artifacts/acdt/2026-12-07_106/transcript_corrected.vtt), 00:34:49).
+
+#### Why not wait until an attack is real?
+
+Waiting would leave users no time to move, because the first proof of a working attack will probably be a theft. Switching ECDSA off for everyone now would lock most users out of their accounts. Hegota takes the path between the two and builds the way out first. Accounts can add quantum-safe keys, wallets can support them, and under EIP-8151 the old key stops working only for accounts that have moved.
+
+#### How much warning will there be?
+
+Probably less than a quantum timeline suggests, because an attack found with AI-assisted cryptanalysis needs no quantum computer and has no hardware milestone to watch. On 6 December the EF [warned](https://blog.ethereum.org/en/2026/12/06/bn254-security-warning) that BN254, a curve used by zero-knowledge proof systems on Ethereum, should be treated as insecure against classical attackers, while saying Ethereum's base layer is not at risk.
+
+### The replacement is a hash-based signature
+
+#### What replaces today's signatures?
+
+Ethereum is moving to signatures built only from hash functions, which it already relies on for addresses and state. Their security rests on one property, that nobody can find two inputs with the same hash, which has held up through decades of attack. That makes them the most conservative choice available, and they don't depend on the lattice maths behind most of the post-quantum standards from the US National Institute of Standards and Technology (NIST).
+
+#### How does a hash-based signature work?
+
+Ethereum's schemes belong to the XMSS family, the eXtended Merkle Signature Scheme. A key pair is a large Merkle tree of one-time keys, and the public key is just the tree's 32-byte root. Each signature spends one leaf, so the signer has to keep track of which leaves are used, and signing twice with the same leaf can leak the key.
+
+```mermaid
+flowchart TD
+R["RootPublic key, 32 bytesRegistered onchain"] --> H1["Hash"]
+R --> H2["Hash"]
+H1 --> L1["Leaf 1Used"]
+H1 --> L2["Leaf 2Used"]
+H2 --> L3["Leaf 3Next"]
+H2 --> L4["Leaf 4Unused"]
+```
+
+*An XMSS key pair. The public key is the root of a tree of one-time keys. Each signature uses one leaf, and the signer records which leaves are spent. A real key has far more leaves than this.*
+
+#### Has Ethereum settled on the exact scheme?
+
+The call settled the parameters for both of Ethereum's schemes, leanSPHINCS and leanXMSS: a single-layer tree at 144-bit security, with the specs to soft-freeze by the end of the day. Signatures come to about 5.7KB, down from about 8KB for the earlier 128-bit version, and a two-layer tree would have roughly doubled the size ([summary](https://github.com/ethereum/pm/blob/master/.github/ACDbot/artifacts/acdt/2026-12-07_106/tldr.json), 00:14:00 and 00:16:28). The search for external auditors of the Solidity verifier starts on Thursday ([transcript](https://github.com/ethereum/pm/blob/master/.github/ACDbot/artifacts/acdt/2026-12-07_106/transcript_corrected.vtt)).
+
+#### What does the switch cost?
+
+| Scheme | Signature size, in bytes |
+|---|---:|
+| ECDSA (today) | 65 |
+| Hegota's leanSig | 5,700 |
+| ML-DSA-44 | 2,420 |
+| SLH-DSA | 7,856 |
+
+*One signature under each scheme. SLH-DSA is shown at its smallest parameter set; its largest is 49,856 bytes. Source: NIST FIPS 204 and 205; [ACDT #106 summary](https://github.com/ethereum/pm/blob/master/.github/ACDbot/artifacts/acdt/2026-12-07_106/tldr.json).*
+
+A 5.7KB signature is nearly 90 times the 65 bytes of an ECDSA signature, which means bigger transactions and more data per block. Checking one in a Solidity contract costs about 400,000 gas, against 3,000 for [ecrecover](https://www.evm.codes/precompiled), and generating a key took about 50 seconds on a Ledger Nano S, with signing at about 20 seconds ([summary](https://github.com/ethereum/pm/blob/master/.github/ACDbot/artifacts/acdt/2026-12-07_106/tldr.json), 00:50:01). That matters for anyone who keeps funds on a hardware wallet.
+
+#### Why not use the NIST standards?
+
+NIST's two signature standards stayed out of the minimal set. One developer called SLH-DSA ([FIPS 205](https://csrc.nist.gov/pubs/fips/205/final)) too large to be practical onchain and proposed dropping it. The same developer said verifiers for ML-DSA ([FIPS 204](https://csrc.nist.gov/pubs/fips/204/final)), a lattice scheme with 2,420-byte signatures, now cost under 1 million gas, and suggested revisiting it later; another expected it could still arrive by the end of 2027 ([transcript](https://github.com/ethereum/pm/blob/master/.github/ACDbot/artifacts/acdt/2026-12-07_106/transcript_corrected.vtt)). A client developer argued against adding anything beyond the minimal change, while another argued that shipping one scheme leaves Ethereum no fallback.
+
+### Validators need fewer keys and a kill switch
+
+#### Why can't validators simply switch to the new signature?
+
+BLS lets the network squeeze thousands of validator votes into one tiny aggregate, and XMSS can't do that, so the consensus layer's problem is volume. The draft [EIP-8530](https://eips.ethereum.org/EIPS/eip-8530), posted on 3 December, replaces aggregate signatures with STARK proofs, but that switch belongs to the I\* fork.
+
+#### What changes for validators in April?
+
+Hegota only prepares validators: they register their XMSS keys ahead of time through [EIP-8483](https://eips.ethereum.org/EIPS/eip-8483), new deposits with old-style BLS withdrawal credentials are blocked, and old deposit data is removed ([summary](https://github.com/ethereum/pm/blob/master/.github/ACDbot/artifacts/acdt/2026-12-07_106/tldr.json), 00:23:18). Whether the I\* fork keeps today's consensus design with new signatures or moves to a new design is due to be decided by the end of January ([PQ-CL #6 summary](https://github.com/ethereum/pm/blob/master/.github/ACDbot/artifacts/pqcl/2026-12-01_006/tldr.json), 01:08:13).
+
+#### Why does the number of validators matter?
+
+Every validator still signs, so fewer validators means less work for the provers that compress their signatures into STARK proofs. Since the Pectra upgrade a single validator can hold up to 2,048 ETH ([EIP-7251](https://eips.ethereum.org/EIPS/eip-7251)), so operators running many 32 ETH validators can merge them. An analysis cited in the consensus breakout counted about 50,000 unique withdrawal credentials, so full consolidation would leave around 50,000 validators ([breakout transcript](https://github.com/ethereum/pm/blob/master/.github/ACDbot/artifacts/acdt/2026-12-07_106/transcript_cl.vtt), 00:29:54). The protocol rate-limits that merging through a churn limit.
+
+#### How fast can validators merge?
+
+On current settings, 75% of stake would sit in consolidated validators by mid-March. Raising the churn limit about 1.5 times in Glamsterdam would bring that to the end of February, a month gained at best, and going further would need a change to the consolidation contract in Hegota ([transcript](https://github.com/ethereum/pm/blob/master/.github/ACDbot/artifacts/acdt/2026-12-07_106/transcript_corrected.vtt), 00:57:06). Client teams on the consensus breakout preferred not to touch Glamsterdam this late, and the decision went to Thursday ([breakout summary](https://github.com/ethereum/pm/blob/master/.github/ACDbot/artifacts/acdt/2026-12-07_106/tldr_cl.json)). Another option is to use pre-registration itself: validators that register the same post-quantum key would signal that they mean to merge, and would be consolidated at the I\* fork ([breakout transcript](https://github.com/ethereum/pm/blob/master/.github/ACDbot/artifacts/acdt/2026-12-07_106/transcript_cl.vtt), 00:18:31 and 00:19:12).
+
+#### What if an attacker breaks a validator's key before the switch?
+
+The attacker can sign two conflicting votes in the validator's name and get it slashed, which burns stake and ejects it. That risk lasts until the I\* fork, because validators keep their BLS keys after Hegota. One client developer said that cracking a single key would let an attacker slash the entire validator set ([breakout transcript](https://github.com/ethereum/pm/blob/master/.github/ACDbot/artifacts/acdt/2026-12-07_106/transcript_cl.vtt), 00:04:56). The proposed kill switch is for clients to treat any block that contains a slashing as invalid, with a middle ground that accepts up to 5 attester slashings per block.
+
+#### What does the kill switch give up?
+
+The kill switch protects honest validators from forged evidence, at the cost of removing the penalty for real double-signing. I read it as censorship written into fork choice, which cuts against Ethereum's own censorship-resistance work, and one researcher on the call offered "protocol-required censorship" as a way to think about it ([transcript](https://github.com/ethereum/pm/blob/master/.github/ACDbot/artifacts/acdt/2026-12-07_106/transcript_corrected.vtt), 01:04:36). Prysm already has an opt-in flag. The call summary records a proposal to make it the default in a release after Glamsterdam, with the decision on Thursday ([summary](https://github.com/ethereum/pm/blob/master/.github/ACDbot/artifacts/acdt/2026-12-07_106/tldr.json), 01:05:14).
+
+> if you just crack a single key, then it's already too late
+>
+> [ACDT #106 transcript](https://github.com/ethereum/pm/blob/master/.github/ACDbot/artifacts/acdt/2026-12-07_106/transcript_corrected.vtt), 7 December 2026, 01:05:03
+
+### User accounts are the unresolved fight
+
+#### What does moving my account involve?
+
+The account needs a quantum-safe key, and its old ECDSA key has to stop working everywhere. Switching off the old key is the hard part, because an ordinary account's ECDSA key is its identity, and adding a new key doesn't revoke the old one.
+
+#### Which changes make that possible?
+
+On the execution side the core set is a handful of Ethereum Improvement Proposals (EIPs):
+
+- [EIP-8141](https://eips.ethereum.org/EIPS/eip-8141), Frame Transactions, lets an account define its own validation logic, including a post-quantum signature check.
+- [EIP-8298](https://eips.ethereum.org/EIPS/eip-8298), SETCODEFROM, lets an account adopt the code of an existing contract, so an account that has delegated to wallet code under EIP-7702 can lock that code in permanently.
+- [EIP-8151](https://eips.ethereum.org/EIPS/eip-8151) changes ecrecover, the function contracts use to check an ordinary account's signature, so it stops honouring the old key for accounts that have moved.
+
+#### What paths are on the table?
+
+The execution breakout weighed several paths ([summary](https://github.com/ethereum/pm/blob/master/.github/ACDbot/artifacts/acdt/2026-12-07_106/tldr.json), 01:08:19). One keeps SETCODEFROM as written, and another folds it into the default account code that Frames provides. The bare minimum writes "a small marker, plus the key to storage", uses that default account code, and switches ECDSA off through [EIP-3607](https://eips.ethereum.org/EIPS/eip-3607) rules and a restricted ecrecover ([transcript](https://github.com/ethereum/pm/blob/master/.github/ACDbot/artifacts/acdt/2026-12-07_106/transcript_corrected.vtt)).
+
+#### Why can't developers agree?
+
+Each path protects something different. One developer pushed for the EIP-7702 path, arguing that wallets could "sprint to it" while other integrations would take months. Others favoured a minimal SETCODEFROM, or the least code possible now and fixes in the next fork.
+
+A further view held that the minimal path should be a shrunken Frames: a single frame that verifies a proof, with no EVM execution, in place of a separate post-quantum account scheme. One developer relayed that Frames should be spec and code ready by January. The question went to a post-quantum execution breakout on 8 December, with wallet developers invited.
+
+#### Could moving my account break the apps I use?
+
+It could, if EIP-8151 ships as written. Many apps let you approve things by signing a message instead of sending a transaction, such as token approvals, gasless transactions and signed trading orders. The app's contract checks the signature with ecrecover, which returns the address that signed it, and compares that address with the owner it expects. Under EIP-8151, ecrecover returns zero for an account that has moved, so the old key can no longer approve anything.
+
+An analysis of the entire state, presented on the call, found older contracts that would break in two ways ([transcript](https://github.com/ethereum/pm/blob/master/.github/ACDbot/artifacts/acdt/2026-12-07_106/transcript_corrected.vtt)). Contracts that don't check for a zero result can mistake it for a valid signature and be drained. Contracts that hard-code ecrecover's gas cost would fail on every call once its price changes, which would "lock an insane amount of ETH". A contract that only accepts the owner's ECDSA signature also stops recognising an owner who has moved, as the sequence below shows.
+
+```mermaid
+sequenceDiagram
+participant O as Account owner
+participant E as Ethereum
+participant C as Older contract (can't be upgraded)
+O->>E: 1. Adds a post-quantum key (EIP-8141 or EIP-8298)
+Note over E: 2. Stops honouring the old ECDSA key (EIP-8151)
+C->>E: 3. Checks the owner's signature with ecrecover
+E->>C: 4. Returns zero for the moved account
+Note over C: 5. Funds that need that signature are stuck. A contract that mishandles zero can be drained
+```
+
+*An account moves, and an older contract stops recognising it. Under EIP-8151, ecrecover returns zero for an account that has code. A contract that cannot be upgraded and has no other way to authorise its owner keeps the funds. Source: [EIP-8151](https://eips.ethereum.org/EIPS/eip-8151) and ACDT #106 transcript.*
+
+The counterargument is that nothing changes for accounts that don't move. Both are true: the owner opts in, but the contracts holding the owner's tokens never agreed to the new behaviour, and many of them can't be upgraded. EIP-8151 stays in the devnet for now, and its inclusion turns on the breakout's analysis ([summary](https://github.com/ethereum/pm/blob/master/.github/ACDbot/artifacts/acdt/2026-12-07_106/tldr.json), 01:39:01). Until that is settled, anyone moving an account would need to check that the contracts holding their assets can verify signatures from a smart account, which contracts that support [ERC-1271](https://eips.ethereum.org/EIPS/eip-1271) can.
+
+### Open questions for the coming weeks
+
+The decisions still open will decide how much of Ethereum's existing software survives the switch.
+
+- Thursday's call: the formal FOCIL decision, the consolidation churn increase, and possibly the slashing switch
+- The I\* fork: whether validators move to post-quantum signatures under today's consensus design or a new one, due by the end of January, and when it ships
+- The account path: SETCODEFROM, self-delegation through [EIP-7851](https://eips.ethereum.org/EIPS/eip-7851), the EIP-7702 route, or a shrunken Frames, settled in the breakouts
+- EIP-8151: whether the state analysis holds up, and what happens to contracts that hard-code ecrecover
+- External audits of the Solidity verifier for the 144-bit parameters
+- Any official word on whether AI-assisted cryptanalysis reaches secp256k1 or BLS12-381
+
+### Sources
+
+- [ACDT #106 agenda and notes, Ethereum Magicians](https://ethereum-magicians.org/t/all-core-devs-testing-acdt-106-december-7-2026/30560)
+- [ACDT #106 summary](https://github.com/ethereum/pm/blob/master/.github/ACDbot/artifacts/acdt/2026-12-07_106/tldr.json) and [transcript](https://github.com/ethereum/pm/blob/master/.github/ACDbot/artifacts/acdt/2026-12-07_106/transcript_corrected.vtt)
+- [ACDT #106 consensus breakout summary](https://github.com/ethereum/pm/blob/master/.github/ACDbot/artifacts/acdt/2026-12-07_106/tldr_cl.json) and [transcript](https://github.com/ethereum/pm/blob/master/.github/ACDbot/artifacts/acdt/2026-12-07_106/transcript_cl.vtt)
+- [ACDE #245 summary, 10 September 2026](https://github.com/ethereum/pm/blob/master/.github/ACDbot/artifacts/acde/2026-09-10_245/tldr.json)
+- [ACDE #247 summary, 8 October 2026](https://github.com/ethereum/pm/blob/master/.github/ACDbot/artifacts/acde/2026-10-08_247/tldr.json)
+- [ACDC #191 summary, 12 November 2026](https://github.com/ethereum/pm/blob/master/.github/ACDbot/artifacts/acdc/2026-11-12_191/tldr.json)
+- [PQ-CL breakout summary, 1 December 2026](https://github.com/ethereum/pm/blob/master/.github/ACDbot/artifacts/pqcl/2026-12-01_006/tldr.json)
+- [EF Devcon 8 recap, 25 November 2026](https://blog.ethereum.org/2026/11/25/devcon-mumbai-wrap)
+- [PQAI #0, EF blog, 23 November 2026](https://blog.ethereum.org/2026/11/23/pqai-0)
+- [Hegota roadmap page, ethereum.org](https://ethereum.org/roadmap/hegota/)
+- [EF Protocol priorities, September 2026](https://blog.ethereum.org/2026/09/07/protocol-priorities)
+- [EF BN254 security warning, 6 December 2026](https://blog.ethereum.org/en/2026/12/06/bn254-security-warning)
+- [EIP-8141: Frame Transactions](https://eips.ethereum.org/EIPS/eip-8141)
+- [EIP-8298: SETCODEFROM](https://eips.ethereum.org/EIPS/eip-8298)
+- [EIP-8151: Account Code Restricted ecRecover](https://eips.ethereum.org/EIPS/eip-8151)
+- [EIP-8530: Post-Quantum Consensus Signatures](https://eips.ethereum.org/EIPS/eip-8530)
+- [EIP-8483: Post-Quantum Material Registration](https://eips.ethereum.org/EIPS/eip-8483)
+- [NIST FIPS 204, ML-DSA](https://csrc.nist.gov/pubs/fips/204/final) and [FIPS 205, SLH-DSA](https://csrc.nist.gov/pubs/fips/205/final)
+- [Vitalik Buterin on X, 8 December 2026](https://x.com/VitalikButerin/status/2130154239066562998)
+
+## Crypto as money and crypto as infrastructure
+
+URL: https://rohitmalekar.in/crypto-as-money-and-infrastructure
+Date: 2026-12-02
+
+Most of the coverage on crypto is about money, because a price is easy to report and a scam gets more clicks. A token crashes, an exchange fails, or, if you are in India, an enforcement agency raids a startup for breaking rules the regulator has not yet written.
+
+Crypto as money is an asset held as a store of value outside the banking system. It competes with the rupee, the dollar and gold.
+
+Crypto as infrastructure, on the other hand, is a coordination layer. Simply put, it is a shared record that many institutions can write to without trusting each other, and without appointing a middleman to hold the master copy. It moves at the pace of regulators and back offices. At the same time, it is changing assumptions finance has run on for decades: how an asset is defined, where it is stored, how it moves and when it is settled.
+
+Most people will meet crypto as infrastructure only when they see the change themselves, like a mutual fund they can redeem at midnight, or money sent to family abroad that arrives within minutes on a Sunday, at a fraction of today's cost.
+
+Since September, I have tracked what is brewing in crypto as infrastructure across five Asian markets for [The Monsoon Ledger](https://themonsoonledger.com/). Crypto as money and crypto as infrastructure use the same technology and ask different questions.
+
+| | Crypto as money | Crypto as infrastructure |
+|---|---|---|
+| Question it answers | What is this worth? | Who keeps the record? |
+| Main users | Individuals and funds | Central banks, depositories, banks, fund houses |
+| What it replaces | A currency, or gold | Reconciliation between separate ledgers |
+| How India's state meets it | Tax and enforcement | Ledgers it builds and owns |
+
+My read is that crypto as infrastructure can succeed whether or not crypto as money does. What is succeeding so far in Asia is the shared ledger without the open network around it.
+
+### India taxes one and builds the other
+
+Crypto as money reaches Indians through [the tax regime announced in the 2022 Budget](https://www.indiabudget.gov.in/budget2022-23/doc/Budget_Speech.pdf) (paragraph 131), which taxes gains at 30 per cent and deducts 1 per cent at source on transfers above a threshold, and through [FIU-IND's notices to 15 offshore platforms](https://themonsoonledger.com/wire/2026-09-09-in-fiu-notices-15-vda-service-providers/) in September. In the same month SEBI and the Reserve Bank of India (RBI) launched [Demat 2.0](https://themonsoonledger.com/under-the-hood/2026-09-demat-2-tokenised-bonds/), which issued Rs 1,025 crore of tokenised corporate bonds in its first week and settles them against the RBI's wholesale e-rupee at the same moment. The RBI also runs its own Unified Markets Interface for tokenised assets. FWIW, a state that taxes every cryptoasset transfer at source is among the most active builders of shared ledgers.
+
+Those ledgers belong to the state. Demat 2.0's bonds sit on a ledger the depositories own, and no regulated pilot in India uses a [public chain](https://themonsoonledger.com/state-of-play/public-chains/). India has kept the shared record and left out the open network.
+
+### Defined, stored, moved, settled
+
+Until now, the law alone defined an asset. All five markets still treat a [tokenised security](https://themonsoonledger.com/state-of-play/tokenised-securities-rules/) as the same security under existing law, but the token contract now also defines what a holder can do with it: who it may pass to, and when it can be frozen. What is much less clear is which right the token carries. At Devcon in Mumbai, Pramod Mishra separated a digital twin, which carries the economic right while legal title stays with today's registries, from a token carrying both, which he called far harder to regulate.
+
+Where an asset was stored used to decide who controlled it: a depository or custodian held the record and acted on instructions. On Ethereum mainnet the record sits on a chain no single party runs, so Singapore and Hong Kong put the control in the token. They let regulated issuers use [Ethereum mainnet](https://themonsoonledger.com/state-of-play/public-chains/) if the token carries a holder whitelist, an issuer power to freeze and an issuer power to correct. The chain stores the asset, and the contract does part of the custodian's job.
+
+An asset used to move as a message between separate ledgers, each updated by its owner and reconciled afterwards. On a shared ledger it moves as one change to one record. The firm that built the old model is making the switch. Swift's messaging network let every bank keep its own books for fifty years, and since 9 July 2026 Swift has run a shared ledger for 17 banks, including DBS, OCBC, UOB, HSBC and Citi.
+
+Settlement is the slowest to shift. When the asset and the payment sit on one record, both move at the same instant or neither does. Pramod Rao, formerly of SEBI, named the cost: each trade then settles gross where an exchange nets them today, and a regulator would need to know whether that raises risk across the system. None of the five central banks settles on a public chain.
+
+### The overlap on Ethereum
+
+On Ethereum the two share a chain. Ether pays for the blockspace a whitelisted fund token uses. Regulators keep their distance from the public chain itself. In Singapore and Hong Kong, Ether has no issuer and so stays out of the lighter treatment given to permissioned tokens. Under the Basel cryptoasset standard, even a bank's own token on a permissionless chain can carry a [risk weight of up to 1,250%](https://themonsoonledger.com/state-of-play/bank-crypto-exposure/). What surprised me is that the software travels further than the network. Japan's DCJPY plans to run on Hyperledger Besu, an Ethereum client, as a consortium chain. LF Decentralized Trust, the Linux Foundation body that hosts Besu, says in a [2026 report it commissioned from Ledger Insights](https://www.lfdecentralizedtrust.org/ledger-insights-report-2026) that the three largest central securities depositories, Clearstream, DTCC and Euroclear, have all built projects on Besu, and that Project Agorá, backed by eight central banks including all G7 economies, runs on it.
+
+A bank that runs the EVM privately adopts Ethereum's standard without holding Ether or paying into its fee market. That works for finance. For Ethereum the open question is how much of it stays on mainnet. A permissioned token there still pays gas in Ether, which pays for the network's security. A private copy of the EVM pays nothing.
+
 ## Asia Has Opened the Venue to Ethereum but Not Yet Settlement
 
 URL: https://rohitmalekar.in/ethereum-in-asia
