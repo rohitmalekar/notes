@@ -14,14 +14,14 @@ My work turns messy, multi-source data into decisions people can act on: funder-
 
 ## Work
 
-### Independent · Ethereum & Institutional Finance Research · 2026 – Present
+### Independent · Ethereum & Institutional Finance Research · Aug 2026 – Present
 
 Research and writing on Ethereum adoption by banks, market infrastructure and regulators across India, Singapore, Hong Kong, Japan and South Korea.
 
 - **Author, [The Monsoon Ledger](https://themonsoonledger.com/):** Weekly publication on policy, regulation and Ethereum across Asian finance, covering regulatory circulars, institutional pilots, and technical explainers.
 - **ETHIndia — Lead Researcher, [Ethereum and Indian Institutional Finance](https://institutions.ethindia.co/briefing.html):** Seven-module briefing on India's tokenisation mandates under SEBI and RBI, comparative legal frameworks, market sizing, Ethereum versus permissioned alternatives, privacy, and adoption mechanics, with a source-verified figure ledger.
 
-### Independent Practice · Ecosystem Research, Funding Design & Analytics · Jun 2023 – 2026
+### Independent Practice · Ecosystem Research, Funding Design & Analytics · Jun 2023 – Jul 2026
 
 Advise foundations, protocols, and grant programs on where capital goes and what it produces. Clients include Gitcoin, Metagov, Open Source Observer, and Scroll.
 
