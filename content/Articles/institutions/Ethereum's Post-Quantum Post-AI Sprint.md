@@ -166,17 +166,17 @@ An analysis of the entire state, presented on the call, found older contracts th
 
 ```mermaid
 sequenceDiagram
-participant O as Account owner
+participant O as Owner
 participant E as Ethereum
-participant C as Older contract (can't be upgraded)
-O->>E: 1. Adds a post-quantum key (EIP-8141 or EIP-8298)
-Note over E: 2. Stops honouring the old ECDSA key (EIP-8151)
-C->>E: 3. Checks the owner's signature with ecrecover
-E->>C: 4. Returns zero for the moved account
-Note over C: 5. Funds that need that signature are stuck. A contract that mishandles zero can be drained
+participant C as Older contract
+O->>E: 1. Adds post-quantum key
+Note over E: 2. Old ECDSA key stops working
+C->>E: 3. ecrecover(owner's signature)
+E->>C: 4. Returns zero
+Note over C: 5. Funds stuck
 ```
 
-*An account moves, and an older contract stops recognising it. Under EIP-8151, ecrecover returns zero for an account that has code. A contract that cannot be upgraded and has no other way to authorise its owner keeps the funds. Source: [EIP-8151](https://eips.ethereum.org/EIPS/eip-8151) and ACDT #106 transcript.*
+*An account moves, and an older contract stops recognising it. The owner adds the key through EIP-8141 or EIP-8298, and EIP-8151 switches off the old one. Under EIP-8151, ecrecover returns zero for an account that has code. A contract that cannot be upgraded and has no other way to authorise its owner keeps the funds, and one that mishandles zero can be drained. Source: [EIP-8151](https://eips.ethereum.org/EIPS/eip-8151) and ACDT #106 transcript.*
 
 The counterargument is that nothing changes for accounts that don't move. Both are true: the owner opts in, but the contracts holding the owner's tokens never agreed to the new behaviour, and many of them can't be upgraded. EIP-8151 stays in the devnet for now, and its inclusion turns on the breakout's analysis ([summary](https://github.com/ethereum/pm/blob/master/.github/ACDbot/artifacts/acdt/2026-12-07_106/tldr.json), 01:39:01). Until that is settled, anyone moving an account would need to check that the contracts holding their assets can verify signatures from a smart account, which contracts that support [ERC-1271](https://eips.ethereum.org/EIPS/eip-1271) can.
 
