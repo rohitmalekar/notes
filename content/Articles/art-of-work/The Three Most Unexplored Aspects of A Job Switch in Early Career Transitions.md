@@ -20,7 +20,7 @@ From all these conversations, I have picked a set of three least explored aspect
 
 Your immediate leadership is going to have a disproportionate amount of impact on your success, or lack thereof, in your new role. This is especially true in case of large organisations. Most likely, what you hear about the work culture of a company during the recruiting process are carefully crafted messages that typically flow top down the hierarchy. However, true culture is often more than what is posted in Instagram photos, LinkedIn articles, and recruiting campaigns.
 
-![[Culture - Created in the trenches#^culture-in-trenches]]
+![[Foundations of a scalable product#^scalable-foundations]]
 
 When you are knee deep addressing critical issues and meeting challenging timelines, the tone set by your immediate leadership is going to drive your well-being on the job. So before you shed any ink on the offer letter, try to explore who you are going to be “really” working for.
 

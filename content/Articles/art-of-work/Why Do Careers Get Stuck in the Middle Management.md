@@ -26,7 +26,7 @@ Let us unpack the hypothesis by solving the following questions:
 
 Expanding your impact beyond the role of an individual contributor requires the ability to establish the why (clarity) and the expertise to determine the how (playbook). If we plot these two capabilities on a graph, it is easier to see this journey in the form of milestones.
 
-![](https://mindsonleadership.files.wordpress.com/2021/05/seeks-clarity.png?w=1024)
+![[seeks-clarity.png]]
 
 This progression is best achieved as a by-product of working on high-quality problems. A high-quality problem requires self-discovery of a first principle that brings a shift in how you view your challenges. It is based on intrinsic motivation (recognition, challenge, collaboration) and needs you to embrace your weaknesses. If done right, such an experience can help you expand your worldview.
 
@@ -80,7 +80,7 @@ The following traps prevent people from pursuing high-quality problems.
 
 The academic experience conditions us for a linear annual progression. Real-world problems and solutions are hardly linear. The number of high-quality problems we need to crack increases for every incremental career progression we seek. When this doesn’t happen organically (e.g. an expected promotion), we force it by chasing labels (title, brand, etc.)
 
-[![Seeks clarity (1).png](https://world.hey.com/rohit/530e4337/representations/eyJfcmFpbHMiOnsibWVzc2FnZSI6IkJBaHBCRlBjYVJjPSIsImV4cCI6bnVsbCwicHVyIjoiYmxvYl9pZCJ9fQ==--d250eb4449f14542231cbba7a7326153593a332c/eyJfcmFpbHMiOnsibWVzc2FnZSI6IkJBaDdDam9MWm05eWJXRjBTU0lJY0c1bkJqb0dSVlE2RkhKbGMybDZaVjkwYjE5c2FXMXBkRnNIYVFLQUIya0NBQVU2REhGMVlXeHBkSGxwU3pvTGJHOWhaR1Z5ZXdZNkNYQmhaMlV3T2cxamIyRnNaWE5qWlZRPSIsImV4cCI6bnVsbCwicHVyIjoidmFyaWF0aW9uIn19--9333ff4f088aa9239bed4b0a224e37f2c7bab42d/Seeks%20clarity%20(1).png)](https://world.hey.com/rohit/530e4337/blobs/eyJfcmFpbHMiOnsibWVzc2FnZSI6IkJBaHBCRlBjYVJjPSIsImV4cCI6bnVsbCwicHVyIjoiYmxvYl9pZCJ9fQ==--d250eb4449f14542231cbba7a7326153593a332c/Seeks%20clarity%20(1).png?disposition=attachment)
+![[seeks-clarity-progression.png]]
 
 ### Trap 2: Switching careers for a job instead of a tribe
 
@@ -104,7 +104,7 @@ For the purpose of this article, let us assume you are at a place that you are c
 
 It is hard to spell out actionable suggestions to grow your impact without context. So the following examples assume context of the crafts involved in building digital products. At the risk of generalization, you may say that most careers fall into two buckets: strategy and execution. In reality, most roles require you to be adept with certain elements of both capabilities. Here’s one way of showing that progression based on your ability to define the “why” and execute the “how”.
 
-![](https://mindsonleadership.files.wordpress.com/2021/05/screenshot-2021-05-24-at-6.39.26-pm.png?w=1024)
+![[screenshot-2021-05-24-at-6.39.26-pm.png]]
 
 The four phases of progression are defined as follows
 

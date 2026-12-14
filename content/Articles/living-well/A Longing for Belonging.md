@@ -30,7 +30,7 @@ Some things never change though, or not as much. I miss talking in a dialect of 
 
 Another attribute that modern life hasn’t yet totally altered about home is the preference for simplicity, even if it projects certain coarseness; the lack of sophistication is often an intentional lifestyle choice. This passage from the book _“Shivaji and His Times”_, written by Jadunath Sarkar in 1920, about the history of the region still rings true.
 
-![](https://mindsonleadership.files.wordpress.com/2021/06/screenshot-2021-06-21-at-10.42.07-pm.png?w=910)
+![[screenshot-2021-06-21-at-10.42.07-pm.png]]
 
 No matter the reasons you want to associate yourself with your roots, it often comes down to the memories that you cherish the most.
 

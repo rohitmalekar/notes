@@ -91,7 +91,7 @@ The word in Pali language for gratitude is kataññutā. The word consists of tw
 
 <sup>a</sup> A search for the history of the region introduced me to the book, “Shivaji and His Times” by Jadunath Sarkar published in 1919. Referring the western edge of the Deccan plateau as the “sterile rocky country”, the author’s following description of the 17th century Konkan in Maharashtra still resonates even today.
 
-![](https://mindsonleadership.files.wordpress.com/2020/11/screenshot-2020-11-26-at-11.20.45-pm.png?w=1024)
+![[screenshot-2020-11-26-at-11.20.45-pm.jpg]]
 
 Chapter 1. The Land and The People, Shivaji and His Times, Jadunath Sarkar, Published 1919
 
